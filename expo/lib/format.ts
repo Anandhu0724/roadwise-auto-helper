@@ -38,3 +38,12 @@ export function distanceKm(
 export function mapsLink(p: { latitude: number; longitude: number }): string {
   return `https://maps.google.com/?q=${p.latitude.toFixed(6)},${p.longitude.toFixed(6)}`;
 }
+
+/** "30–45 min", "2–4 hr", "3.5–6 hr"; a single value when there is no upper bound. */
+export function washDuration(minMinutes: number, maxMinutes?: number | null): string {
+  const hi = maxMinutes != null && maxMinutes > minMinutes ? maxMinutes : null;
+  const inHours = (hi ?? minMinutes) >= 120;
+  const show = (m: number) => (inHours ? String(Math.round((m / 60) * 10) / 10) : String(m));
+  const unit = inHours ? "hr" : "min";
+  return hi == null ? `${show(minMinutes)} ${unit}` : `${show(minMinutes)}–${show(hi)} ${unit}`;
+}

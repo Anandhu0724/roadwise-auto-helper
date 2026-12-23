@@ -30,6 +30,7 @@ export const Route = createFileRoute("/api/public/washes")({
               description: p.description,
               priceInr: p.price_inr,
               durationMin: p.duration_min,
+              durationMaxMin: p.duration_max_min,
             })),
             bookings: bookings.data.map((b) => toWash(b, b.wash_packages?.name ?? "")),
           };

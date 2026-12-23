@@ -290,6 +290,7 @@ export type Database = {
       wash_packages: {
         Row: {
           description: string
+          duration_max_min: number | null
           duration_min: number
           id: string
           name: string
@@ -299,6 +300,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           description: string
+          duration_max_min?: number | null
           duration_min: number
           id: string
           name: string
@@ -307,6 +309,7 @@ export type Database = {
         }
         Update: {
           description?: string
+          duration_max_min?: number | null
           duration_min?: number
           id?: string
           name?: string

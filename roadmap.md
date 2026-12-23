@@ -6,4 +6,4 @@
 - [x] Tested in Quick view with a temporary driver account
 - [ ] Sign in with Apple (waits for the owner's Apple developer credentials; App Store review expects it)
 - [ ] Check on a real iPhone and Android phone
-- [ ] Wash durations and time slots (prices set; waits for the owner's answers)
+- [x] Wash prices, duration ranges and time slots from the owner

@@ -8,6 +8,13 @@
       "when": 1798034359012,
       "tag": "0000_automata_core",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798036257448,
+      "tag": "0001_wash_duration_range",
+      "breakpoints": true
     }
   ]
 }

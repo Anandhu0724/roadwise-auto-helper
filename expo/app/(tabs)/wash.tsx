@@ -10,7 +10,7 @@ import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
 import { cancelWash } from "@/lib/api.gen";
 import { washesResource, type WashBooking } from "@/lib/data";
-import { inr, shortDay } from "@/lib/format";
+import { inr, shortDay, washDuration } from "@/lib/format";
 import { symbolProps } from "@/lib/symbols";
 import { useThemeColors } from "@/lib/theme";
 
@@ -53,7 +53,7 @@ export default function WashScreen() {
                     <View className="items-end">
                       <Text className="font-display text-[22px] leading-[28px] text-electric">{inr(p.priceInr)}</Text>
                       <Text variant="caption" className="text-[13px]">
-                        {p.durationMin} min
+                        {washDuration(p.durationMin, p.durationMaxMin)}
                       </Text>
                     </View>
                     <SymbolView {...symbolProps("chevron.right")} size={14} tintColor={c.mutedForeground} />

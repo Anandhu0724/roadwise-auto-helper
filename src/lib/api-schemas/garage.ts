@@ -86,6 +86,7 @@ export const WashPackage = z.object({
   description: z.string(),
   priceInr: z.number(),
   durationMin: z.number(),
+  durationMaxMin: z.number().nullable(),
 });
 
 export const WashBooking = z.object({

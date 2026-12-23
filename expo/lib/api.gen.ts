@@ -266,6 +266,7 @@ export interface ListWashesOutput {
     description: string;
     priceInr: number;
     durationMin: number;
+    durationMaxMin: number | null;
   }[];
   bookings: {
     id: string;
