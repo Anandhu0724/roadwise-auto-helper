@@ -11,15 +11,15 @@ export type StageSpin = { yaw: number; velocity: number; dragging: boolean };
 
 export type ScreenPoint = { x: number; y: number; front: boolean };
 
-export type StageInput = { bodyType: string; paint: string };
+export type StageInput = { bodyType: string; paint: string; overhead?: boolean };
 
 export function createStage(scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
   const root = new THREE.Group();
   scene.add(root);
 
-  const floorMaterial = new THREE.MeshBasicMaterial({ color: 0x1f6bff, transparent: true, opacity: 0.75 });
+  const floorMaterial = new THREE.MeshBasicMaterial({ color: 0xe10600, transparent: true, opacity: 0.9 });
   const faintMaterial = new THREE.MeshBasicMaterial({ color: 0x8c95a1, transparent: true, opacity: 0.22 });
-  const discMaterial = new THREE.MeshBasicMaterial({ color: 0x1f6bff, transparent: true, opacity: 0.06 });
+  const discMaterial = new THREE.MeshBasicMaterial({ color: 0xe10600, transparent: true, opacity: 0.12 });
   const flat: THREE.Mesh[] = [
     new THREE.Mesh(new THREE.RingGeometry(2.42, 2.46, 96), floorMaterial),
     new THREE.Mesh(new THREE.RingGeometry(2.78, 2.795, 96), faintMaterial),
@@ -40,7 +40,7 @@ export function createStage(scene: THREE.Scene, camera: THREE.PerspectiveCamera)
   floor.position.y = -0.18;
   root.add(floor);
 
-  const rim = new THREE.DirectionalLight(0x4d8dff, 2.4);
+  const rim = new THREE.DirectionalLight(0xff3b30, 2.2);
   rim.position.set(4, 2, -5);
   const warm = new THREE.DirectionalLight(0xffe2bd, 1.1);
   warm.position.set(5, 3, 3);
@@ -48,12 +48,14 @@ export function createStage(scene: THREE.Scene, camera: THREE.PerspectiveCamera)
 
   let model: VehicleModel | null = null;
   let builtFor = "";
+  let overhead = false;
   let elapsed = 0;
   const world = new THREE.Vector3();
   const toCamera = new THREE.Vector3();
 
   return {
-    set({ bodyType, paint }: StageInput) {
+    set({ bodyType, paint, overhead: above = false }: StageInput) {
+      overhead = above;
       if (bodyType !== builtFor) {
         model?.dispose();
         model = buildVehicle(bodyType, paint);
@@ -77,8 +79,10 @@ export function createStage(scene: THREE.Scene, camera: THREE.PerspectiveCamera)
       const aspect = size.width / Math.max(1, size.height);
       const halfWidth = Math.tan((camera.fov * Math.PI) / 360) * aspect;
       const distance = Math.max(7.4, 2.85 / halfWidth);
-      camera.position.set(0, 0.72 + distance * 0.27, distance);
-      camera.lookAt(0, 0.72, 0);
+      // Overhead: looking down on the roof, as in a showroom photograph taken from a gantry.
+      if (overhead) camera.position.set(0, 0.4 + distance * 0.92, distance * 0.66);
+      else camera.position.set(0, 0.72 + distance * 0.27, distance);
+      camera.lookAt(0, overhead ? 0.4 : 0.72, 0);
       camera.updateMatrixWorld();
 
       if (!model) return [];

@@ -69,7 +69,7 @@ export default function DiagnosisScreen() {
               <View key={i} className="gap-inline">
                 <View className="flex-row items-baseline justify-between gap-item">
                   <Text className="flex-1 font-medium">{cause.cause}</Text>
-                  <Text className="font-display text-[20px] text-electric">{Math.round(cause.probability)}%</Text>
+                  <Text className="font-display text-[20px] text-ember">{Math.round(cause.probability)}%</Text>
                 </View>
                 <View className="h-[6px] overflow-hidden rounded-full bg-muted">
                   <View
@@ -120,7 +120,7 @@ export default function DiagnosisScreen() {
                         : { ios: "circle", android: "radio_button_unchecked", web: "radio_button_unchecked" }
                     }
                     size={22}
-                    tintColor={ticked ? c.electric : c.mutedForeground}
+                    tintColor={ticked ? c.signal : c.mutedForeground}
                   />
                   <Text className={`flex-1 text-[15px] ${ticked ? "text-muted-foreground line-through" : ""}`}>{check}</Text>
                 </Pressable>
@@ -142,7 +142,7 @@ export default function DiagnosisScreen() {
             </>
           ) : d.causes.length > 0 ? (
             <>
-              <Text className="text-center text-electric">Marked as fixed. It no longer lowers the health score.</Text>
+              <Text className="text-center text-signal">Marked as fixed. It no longer lowers the health score.</Text>
               <Action label="Reopen" tone="quiet" onPress={() => void resolve(false)} />
             </>
           ) : null}

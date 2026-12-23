@@ -7,13 +7,13 @@ import { createStage, type Stage } from "@/lib/stage";
 
 import { StageFrame, useHotspotPositions, useSpin, type VehicleStageProps } from "./shared";
 
-export function VehicleStage({ bodyType, paint, areas, label }: VehicleStageProps) {
+export function VehicleStage({ bodyType, paint, overhead = false, areas, label }: VehicleStageProps) {
   const { spin, gesture } = useSpin();
   const positions = useHotspotPositions();
   const stage = useRef<Stage | null>(null);
   const reduce = useReduceMotion();
-  const live = useRef({ bodyType, paint, reduce, place: positions.place });
-  live.current = { bodyType, paint, reduce, place: positions.place };
+  const live = useRef({ bodyType, paint, overhead, reduce, place: positions.place });
+  live.current = { bodyType, paint, overhead, reduce, place: positions.place };
 
   const setup = ({ scene, camera, markReady }: Scene3DApi) => {
     const built = createStage(scene, camera);
@@ -38,7 +38,7 @@ export function VehicleStage({ bodyType, paint, areas, label }: VehicleStageProp
       <Scene3D
         label={label}
         poster={require("../../assets/car-poster.png")}
-        background="#0a0c10"
+        background="#0b0b0d"
         camera={{ fov: 32, position: [0, 2.6, 7.2], target: [0, 0.72, 0] }}
         setup={setup}
         frame={frame}

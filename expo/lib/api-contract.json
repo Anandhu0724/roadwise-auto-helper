@@ -738,11 +738,27 @@
           },
           "phone": {
             "type": "string"
+          },
+          "emergencyName": {
+            "type": "string"
+          },
+          "emergencyPhone": {
+            "type": "string"
+          },
+          "homeAddress": {
+            "type": "string"
+          },
+          "setupDone": {
+            "type": "boolean"
           }
         },
         "required": [
           "fullName",
-          "phone"
+          "phone",
+          "emergencyName",
+          "emergencyPhone",
+          "homeAddress",
+          "setupDone"
         ],
         "additionalProperties": false
       }
@@ -1002,6 +1018,75 @@
         },
         "required": [
           "diagnoses"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listDrives",
+      "method": "GET",
+      "path": "/api/public/drives",
+      "file": "src/routes/api/public/drives.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "drives": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "vehicleId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "startedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "endedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "distanceM": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "maxSpeedKmh": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 400
+                },
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "vehicleLabel": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "vehicleId",
+                "startedAt",
+                "endedAt",
+                "distanceM",
+                "maxSpeedKmh",
+                "id",
+                "vehicleLabel"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "drives"
         ],
         "additionalProperties": false
       }
@@ -1447,6 +1532,113 @@
       }
     },
     {
+      "name": "saveDrive",
+      "method": "POST",
+      "path": "/api/public/drives",
+      "file": "src/routes/api/public/drives.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "vehicleId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "endedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "distanceM": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "maxSpeedKmh": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 400
+          }
+        },
+        "required": [
+          "vehicleId",
+          "startedAt",
+          "endedAt",
+          "distanceM",
+          "maxSpeedKmh"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "drive": {
+            "type": "object",
+            "properties": {
+              "vehicleId": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "startedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              "endedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              "distanceM": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "maxSpeedKmh": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 400
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "vehicleLabel": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "vehicleId",
+              "startedAt",
+              "endedAt",
+              "distanceM",
+              "maxSpeedKmh",
+              "id",
+              "vehicleLabel"
+            ],
+            "additionalProperties": false
+          },
+          "odometerKm": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "drive",
+          "odometerKm"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "saveProfile",
       "method": "PUT",
       "path": "/api/public/account",
@@ -1463,6 +1655,22 @@
           "phone": {
             "type": "string",
             "maxLength": 24
+          },
+          "emergencyName": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "emergencyPhone": {
+            "type": "string",
+            "maxLength": 24
+          },
+          "homeAddress": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "setupDone": {
+            "type": "boolean",
+            "const": true
           }
         },
         "required": [
@@ -1479,11 +1687,27 @@
           },
           "phone": {
             "type": "string"
+          },
+          "emergencyName": {
+            "type": "string"
+          },
+          "emergencyPhone": {
+            "type": "string"
+          },
+          "homeAddress": {
+            "type": "string"
+          },
+          "setupDone": {
+            "type": "boolean"
           }
         },
         "required": [
           "fullName",
-          "phone"
+          "phone",
+          "emergencyName",
+          "emergencyPhone",
+          "homeAddress",
+          "setupDone"
         ],
         "additionalProperties": false
       }
@@ -2062,17 +2286,19 @@
     "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
-    "src/lib/api-schemas/garage.ts": "sha256:ccb0c3682e79789e70d28a051dff3322ce2b14780bcbcabe821e423c0fdc7bd2",
+    "src/lib/api-schemas/garage.ts": "sha256:258066fc6c61a6f0031d06b9a049546930482e1c2b82d3a530ab74e551cbf975",
     "src/lib/breakdown-status.ts": "sha256:78c20599625cf2b17c05cd95afb3d2d3944a58a1844623919f8c7aa9c757f627",
     "src/lib/diagnose.server.ts": "sha256:62070b241eddf64e22c9753dfb924b6653e97c7039c2e18511eaa106cc308b57",
+    "src/lib/drive-rules.ts": "sha256:46ab3857c9da31dd6df271dbf8d1823dabf04964fd797726d230703be6e330ff",
     "src/lib/garage-rows.server.ts": "sha256:ee78255899b2f7440a25f02ab9174116e84b7284f836b8a49ffc88fae0e7cbe2",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/lib/wash-rows.server.ts": "sha256:6202e705c592a02506b4027a5618cee7db574de96d65a13f974f278b071a4bbd",
-    "src/routes/api/public/account.ts": "sha256:92a0fc591b77931d322cb2438b4b4a8f58fe68723320c8e0066953864238c4f3",
+    "src/routes/api/public/account.ts": "sha256:3b56cb9fbe4912c7cf7f14603b657feed7c4fa18f1011c73a1803626e71690a2",
     "src/routes/api/public/breakdowns.$id.ts": "sha256:e55f4b792dea96b638b822f547e4db73a388481cb80bad1aa5c11a7fcee4f15c",
     "src/routes/api/public/breakdowns.ts": "sha256:a0feb433c09c18aca2d2d97eed9d5d94152248e8cb4b829e6d5ba44d6aa83afd",
     "src/routes/api/public/diagnostics.$id.ts": "sha256:308b74f4bb22a371e6061e67ea0b3b1ef7af7b1f0c83c35a67205a83a7422bb8",
     "src/routes/api/public/diagnostics.ts": "sha256:d8aef67482507bbde240164603eaf914107b3d762b64334577cca892035b7a4c",
+    "src/routes/api/public/drives.ts": "sha256:8729b4a891d82a8cf55fb0ec1ea59c841b21bcf9894b86f6a98b5d09efeb3ea2",
     "src/routes/api/public/vehicles.$id.ts": "sha256:ca06f594fa7331411bf514e42f232a6ed3dba6b724ad6f3c72a84dab82112b5e",
     "src/routes/api/public/vehicles.ts": "sha256:826070a9dff4584043245ac26dfd88240d7c5470653dc0ba5ae2c2e908155247",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",

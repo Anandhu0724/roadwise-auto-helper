@@ -201,27 +201,81 @@ export type Database = {
           },
         ]
       }
+      drives: {
+        Row: {
+          created_at: string
+          distance_m: number
+          ended_at: string
+          id: string
+          max_speed_kmh: number
+          started_at: string
+          user_id: string
+          vehicle_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          distance_m: number
+          ended_at: string
+          id?: string
+          max_speed_kmh?: number
+          started_at: string
+          user_id?: string
+          vehicle_id: string
+        }
+        Update: {
+          created_at?: string
+          distance_m?: number
+          ended_at?: string
+          id?: string
+          max_speed_kmh?: number
+          started_at?: string
+          user_id?: string
+          vehicle_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "drives_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
+          emergency_name: string
+          emergency_phone: string
           full_name: string
+          home_address: string
           id: string
           phone: string
+          setup_completed_at: string | null
           updated_at: string
         }
         ComputedFields: never
         Insert: {
           created_at?: string
+          emergency_name?: string
+          emergency_phone?: string
           full_name?: string
+          home_address?: string
           id: string
           phone?: string
+          setup_completed_at?: string | null
           updated_at?: string
         }
         Update: {
           created_at?: string
+          emergency_name?: string
+          emergency_phone?: string
           full_name?: string
+          home_address?: string
           id?: string
           phone?: string
+          setup_completed_at?: string | null
           updated_at?: string
         }
         Relationships: []
@@ -230,6 +284,7 @@ export type Database = {
         Row: {
           body_type: string
           created_at: string
+          drive_carry_m: number
           fuel_type: string
           id: string
           insurance_expiry: string
@@ -250,6 +305,7 @@ export type Database = {
         Insert: {
           body_type: string
           created_at?: string
+          drive_carry_m?: number
           fuel_type: string
           id?: string
           insurance_expiry: string
@@ -269,6 +325,7 @@ export type Database = {
         Update: {
           body_type?: string
           created_at?: string
+          drive_carry_m?: number
           fuel_type?: string
           id?: string
           insurance_expiry?: string

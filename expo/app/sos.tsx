@@ -53,9 +53,13 @@ function SignedInSos() {
 
   // Name and phone from the account go with the details, so the garage can call back.
   const [driver, setDriver] = useState("");
+  const [contact, setContact] = useState<{ name: string; phone: string } | null>(null);
   useEffect(() => {
     getProfile().then(
-      (p) => setDriver([p.fullName, p.phone].filter(Boolean).join(", ")),
+      (p) => {
+        setDriver([p.fullName, p.phone].filter(Boolean).join(", "));
+        if (p.emergencyPhone) setContact({ name: p.emergencyName || "your emergency contact", phone: p.emergencyPhone });
+      },
       () => {},
     );
   }, []);
@@ -67,6 +71,7 @@ function SignedInSos() {
     <SosView
       signedIn
       driver={driver}
+      contact={contact}
       vehicles={vehicles.data}
       vehicle={vehicle}
       suggestedFault={fault}
@@ -79,6 +84,7 @@ function SignedInSos() {
 function SosView({
   signedIn = false,
   driver = "",
+  contact = null,
   vehicles,
   vehicle,
   suggestedFault = "",
@@ -87,6 +93,8 @@ function SosView({
 }: {
   signedIn?: boolean;
   driver?: string;
+  /** The driver's own emergency contact, from their account. */
+  contact?: { name: string; phone: string } | null;
   vehicles?: Vehicle[] | undefined;
   vehicle?: Vehicle | undefined;
   suggestedFault?: string;
@@ -290,6 +298,36 @@ function SosView({
               </Text>
             ) : null}
 
+            {contact && here ? (
+              <Panel className="gap-item">
+                <View>
+                  <Text variant="caption" className="text-[13px]">
+                    Emergency contact
+                  </Text>
+                  <Text className="font-semi">Tell {contact.name}</Text>
+                </View>
+                <View className="flex-row gap-stack">
+                  <Action
+                    label="Call"
+                    tone="quiet"
+                    className="flex-1"
+                    icon={<SymbolView name={{ ios: "phone.fill", android: "call", web: "call" }} size={18} tintColor={c.foreground} />}
+                    onPress={() => void open(`tel:${contact.phone.replace(/[^\d+]/g, "")}`)}
+                  />
+                  <Action
+                    label="Message"
+                    tone="quiet"
+                    className="flex-1"
+                    onPress={() =>
+                      void open(
+                        `sms:${contact.phone.replace(/[^\d+]/g, "")}${Platform.OS === "ios" ? "&" : "?"}body=${encodeURIComponent(message)}`,
+                      )
+                    }
+                  />
+                </View>
+              </Panel>
+            ) : null}
+
             {chosen ? (
               <Panel className="gap-item">
                 <View className="flex-row items-start justify-between gap-item">
@@ -304,7 +342,7 @@ function SosView({
                       </Text>
                     ) : null}
                   </View>
-                  <Text className="font-display text-[22px] text-electric">{chosen.km.toFixed(1)} km</Text>
+                  <Text className="font-display text-[22px] text-ember">{chosen.km.toFixed(1)} km</Text>
                 </View>
                 <View className="flex-row gap-stack">
                   {chosen.phone ? (
@@ -374,7 +412,7 @@ function SosView({
                       className="min-h-[52px] flex-row items-center justify-between gap-item border-b-hairline border-border py-stack active:opacity-70"
                     >
                       <View className="flex-1">
-                        <Text className={g.id === chosen?.id ? "font-semi text-[15px] text-electric" : "text-[15px]"}>
+                        <Text className={g.id === chosen?.id ? "font-semi text-[15px] text-ember" : "text-[15px]"}>
                           {g.name}
                         </Text>
                         <Text variant="caption" className="text-[13px]" numberOfLines={1}>

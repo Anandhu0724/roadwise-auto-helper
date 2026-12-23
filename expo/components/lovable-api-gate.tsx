@@ -54,7 +54,7 @@ export function LovableApiGate({ children }: { children: ReactNode }) {
               onPress={() => setDismissed(true)}
               style={styles.noticeButton}
             >
-              <Text style={[styles.noticeButtonText, { color: c.electric }]}>Dismiss</Text>
+              <Text style={[styles.noticeButtonText, { color: c.ember }]}>Dismiss</Text>
             </Pressable>
           </View>
         ) : null}

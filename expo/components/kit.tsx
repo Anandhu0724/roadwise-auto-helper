@@ -1,20 +1,53 @@
 // AutomatA's parts: chrome-edged panels, buttons, plates, status marks and timelines.
 import { LinearGradient } from "expo-linear-gradient";
-import type { ReactNode } from "react";
-import { ActivityIndicator, Pressable, ScrollView, View, type StyleProp, type ViewStyle } from "react-native";
+import { useState, type ReactNode } from "react";
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import Svg, { Path } from "react-native-svg";
 
 import { Text } from "@/components/ui/Text";
 import { tick } from "@/lib/haptics";
 import { chrome, useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
-/** A glass panel: a faint light catching its top edge. */
+const CUT = 16;
+const ROUND = 10;
+
+/** The outline every panel shares: two corners cut at an angle, two rounded, as on a car's switchgear. */
+export function cutPath(w: number, h: number, cut = CUT, round = ROUND): string {
+  const x = w - 0.5;
+  const y = h - 0.5;
+  return [
+    `M ${cut} 0.5`,
+    `H ${x - round}`,
+    `Q ${x} 0.5 ${x} ${round}`,
+    `V ${y - cut}`,
+    `L ${x - cut} ${y}`,
+    `H ${round}`,
+    `Q 0.5 ${y} 0.5 ${y - round}`,
+    `V ${cut}`,
+    "Z",
+  ].join(" ");
+}
+
+/** A panel with cut corners and a faint light on its edge. */
 export function Panel({ children, className, style }: { children: ReactNode; className?: string; style?: StyleProp<ViewStyle> }) {
+  const c = useThemeColors();
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
   return (
     <View
-      className={cn("overflow-hidden rounded-card bg-card p-inset", className)}
-      style={[{ borderWidth: 1, borderColor: "rgba(255,255,255,0.08)", borderTopColor: "rgba(255,255,255,0.18)" }, style]}
+      // Until it has been measured the panel is a plain rounded card, so it never flashes empty.
+      className={cn("p-inset", !size && "rounded-card bg-card", className)}
+      style={style}
+      onLayout={(e) => {
+        const { width, height } = e.nativeEvent.layout;
+        if (!size || Math.abs(size.w - width) > 0.5 || Math.abs(size.h - height) > 0.5) setSize({ w: width, h: height });
+      }}
     >
+      {size ? (
+        <Svg width={size.w} height={size.h} style={StyleSheet.absoluteFill} pointerEvents="none">
+          <Path d={cutPath(size.w, size.h)} fill={c.card} stroke="rgba(255,255,255,0.13)" strokeWidth={1} />
+        </Svg>
+      ) : null}
       {children}
     </View>
   );
@@ -134,7 +167,7 @@ export function Plate({
           flexDirection: "row",
           borderRadius: 8,
           borderWidth: 2,
-          borderColor: selected ? c.electric : "transparent",
+          borderColor: selected ? c.signal : "transparent",
           padding: 2,
           opacity: selected ? 1 : 0.5,
         }}
@@ -178,7 +211,7 @@ export function PlateRow({
 }
 
 export const SEVERITY = {
-  safe: { label: "Safe to Drive", tone: "electric" },
+  safe: { label: "Safe to Drive", tone: "signal" },
   caution: { label: "Drive with Caution", tone: "amber" },
   stop: { label: "Stop Immediately", tone: "destructive" },
 } as const;
@@ -217,19 +250,19 @@ export function Timeline({ steps, current }: { steps: string[]; current: number 
         return (
           <View key={step} className="flex-1 items-center">
             <View className="w-full flex-row items-center">
-              <View style={{ flex: 1, height: 3, backgroundColor: i === 0 ? "transparent" : done ? c.electric : c.border }} />
+              <View style={{ flex: 1, height: 3, backgroundColor: i === 0 ? "transparent" : done ? c.primary : c.border }} />
               <View
                 style={{
                   width: i === current ? 18 : 12,
                   height: i === current ? 18 : 12,
                   borderRadius: 9,
-                  backgroundColor: done ? c.electric : c.border,
+                  backgroundColor: done ? c.primary : c.border,
                   borderWidth: i === current ? 4 : 0,
-                  borderColor: "rgba(105,164,255,0.3)",
+                  borderColor: "rgba(225,6,0,0.3)",
                 }}
               />
               <View
-                style={{ flex: 1, height: 3, backgroundColor: i === steps.length - 1 ? "transparent" : i < current ? c.electric : c.border }}
+                style={{ flex: 1, height: 3, backgroundColor: i === steps.length - 1 ? "transparent" : i < current ? c.primary : c.border }}
               />
             </View>
             <Text

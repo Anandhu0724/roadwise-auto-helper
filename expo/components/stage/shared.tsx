@@ -16,6 +16,8 @@ export type AreaInfo = Record<Area, { level: Level; lines: string[] }>;
 export type VehicleStageProps = {
   bodyType: string;
   paint: string;
+  /** Looks down on the vehicle from above. */
+  overhead?: boolean;
   /** Leave out for a preview with no hotspots. */
   areas?: AreaInfo;
   label: string;
@@ -84,7 +86,7 @@ function Dot({
   onPress: () => void;
 }) {
   const c = useThemeColors();
-  const color = level === "bad" ? c.destructive : level === "watch" ? c.amber : c.electric;
+  const color = level === "bad" ? c.destructive : level === "watch" ? c.amber : c.signal;
   const style = useAnimatedStyle(() => ({
     opacity: opacity.value,
     transform: [{ translateX: x.value - 22 }, { translateY: y.value - 22 }],
@@ -99,7 +101,7 @@ function Dot({
       >
         <View
           className="h-[30px] w-[30px] items-center justify-center rounded-full"
-          style={{ backgroundColor: open ? color : "rgba(10,12,16,0.82)", borderWidth: 1.5, borderColor: color }}
+          style={{ backgroundColor: open ? color : "rgba(11,11,13,0.82)", borderWidth: 1.5, borderColor: color }}
         >
           <SymbolView name={ICONS[area]} size={16} tintColor={open ? c.background : color} />
         </View>
@@ -155,13 +157,13 @@ export function StageFrame({
           accessibilityLabel="Close status"
           onPress={() => setOpen(null)}
           className="absolute bottom-stack left-margin right-margin rounded-card p-inset"
-          style={{ backgroundColor: "rgba(24,28,35,0.95)", borderWidth: 1, borderColor: "rgba(255,255,255,0.12)" }}
+          style={{ backgroundColor: "rgba(26,26,30,0.95)", borderWidth: 1, borderColor: "rgba(255,255,255,0.12)" }}
         >
           <View className="flex-row items-center justify-between gap-item">
             <Text className="flex-1 font-semi">{AREA_NAMES[open]}</Text>
             <Text
               className="font-cond text-[15px]"
-              style={{ color: info.level === "bad" ? c.destructive : info.level === "watch" ? c.amber : c.electric }}
+              style={{ color: info.level === "bad" ? c.destructive : info.level === "watch" ? c.amber : c.signal }}
             >
               {info.level === "bad" ? "Act now" : info.level === "watch" ? "Check soon" : "All good"}
             </Text>

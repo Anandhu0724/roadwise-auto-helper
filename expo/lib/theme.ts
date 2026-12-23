@@ -11,24 +11,27 @@ export const space = { inline: 4, stack: 8, item: 12, inset: 16, margin: 20, gro
 export const hairline = StyleSheet.hairlineWidth;
 
 // Hex mirror of the RGB channels in global.css — change a token in both places.
-// AutomatA's idea: an instrument cluster at night. Electric blue means healthy, hazard amber means act.
-// Both appearances are the same dark cluster.
+// AutomatA's idea: a showroom at night, lit in red. Red is the brand and the main action, chrome means
+// healthy, hazard amber means act. Both appearances are the same dark showroom.
 const cluster = {
-  background: "#0a0c10",
-  foreground: "#eef1f5",
-  card: "#15181e",
-  cardForeground: "#eef1f5",
-  primary: "#1f6bff",
+  background: "#0b0b0d",
+  foreground: "#f2f2f4",
+  card: "#17171a",
+  cardForeground: "#f2f2f4",
+  primary: "#e10600",
   primaryForeground: "#ffffff",
-  secondary: "#1f242c",
-  secondaryForeground: "#eef1f5",
-  muted: "#1f242c",
-  mutedForeground: "#96a0ac",
+  secondary: "#222226",
+  secondaryForeground: "#f2f2f4",
+  muted: "#222226",
+  mutedForeground: "#9c9ca6",
   destructive: "#ff5a5f",
   destructiveForeground: "#1a0506",
-  border: "#282e38",
-  input: "#1c2129",
-  electric: "#69a4ff",
+  border: "#2e2e33",
+  input: "#1c1c20",
+  /** Healthy, done, selected: chrome. */
+  signal: "#dfe3e8",
+  /** Red light enough to read as text: links and figures. */
+  ember: "#ff453a",
   amber: "#ffb224",
 } as const;
 

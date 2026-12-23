@@ -11,8 +11,8 @@ import { readable } from "@/lib/layout";
 import { useSession } from "@/lib/supabase-auth";
 
 const SAMPLES = [
-  { body: "Sedan", paint: "#1f6bff" },
-  { body: "Hatchback", paint: "#c1121f" },
+  { body: "Sedan", paint: "#e10600" },
+  { body: "Hatchback", paint: "#f2f2f4" },
   { body: "SUV", paint: "#a7adb5" },
   { body: "Motorcycle", paint: "#e8690b" },
 ] as const;
@@ -30,7 +30,7 @@ export default function WelcomeScreen() {
     >
       <View className="gap-stack px-margin">
         <Text className="font-display text-[56px] leading-[64px]">
-          Automat<Text className="font-display text-[56px] leading-[64px] text-electric">A</Text>
+          Automat<Text className="font-display text-[56px] leading-[64px] text-primary">A</Text>
         </Text>
         <ChromeRule width={96} />
         <Text className="text-[17px] text-muted-foreground">

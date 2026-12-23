@@ -8,12 +8,13 @@ import { Input } from "@/components/ui/Input";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
 import { deleteAccount, getProfile, saveProfile } from "@/lib/api.gen";
+import { profileResource, type Profile } from "@/lib/data";
 import { signOut, useSession } from "@/lib/supabase-auth";
 
 export default function AccountScreen() {
   const { session } = useSession();
   const toast = useToast();
-  const [profile, setProfile] = useState<{ fullName: string; phone: string } | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState<"save" | "delete" | null>(null);
   const [confirming, setConfirming] = useState(false);
@@ -28,7 +29,10 @@ export default function AccountScreen() {
     if (!profile) return;
     setBusy("save");
     try {
-      setProfile(await saveProfile(profile));
+      const { setupDone: _done, ...details } = profile;
+      const saved = await saveProfile(details);
+      setProfile(saved);
+      profileResource.update(() => saved);
       toast.show({ message: "Details saved" });
     } catch {
       toast.show({ message: "Couldn't save. Try again." });
@@ -57,7 +61,7 @@ export default function AccountScreen() {
         {failed ? (
           <LoadError what="your details" onRetry={load} />
         ) : !profile ? (
-          <Skeleton height={104} />
+          <Skeleton height={320} />
         ) : (
           <>
             <Input
@@ -76,6 +80,38 @@ export default function AccountScreen() {
               keyboardType="phone-pad"
               textContentType="telephoneNumber"
               onChangeText={(phone) => setProfile({ ...profile, phone })}
+            />
+            <Text variant="subtitle" className="mt-item">
+              Emergency contact
+            </Text>
+            <Input
+              accessibilityLabel="Contact's name"
+              placeholder="Their name"
+              value={profile.emergencyName}
+              maxLength={80}
+              onChangeText={(emergencyName) => setProfile({ ...profile, emergencyName })}
+            />
+            <Input
+              accessibilityLabel="Contact's phone number"
+              placeholder="Their phone number, for the SOS screen"
+              value={profile.emergencyPhone}
+              maxLength={24}
+              keyboardType="phone-pad"
+              onChangeText={(emergencyPhone) => setProfile({ ...profile, emergencyPhone })}
+            />
+            <Text variant="subtitle" className="mt-item">
+              Home address
+            </Text>
+            <Input
+              accessibilityLabel="Home address"
+              placeholder="Used when you book a wash"
+              value={profile.homeAddress}
+              maxLength={300}
+              multiline
+              textContentType="fullStreetAddress"
+              textAlignVertical="top"
+              className="min-h-[72px]"
+              onChangeText={(homeAddress) => setProfile({ ...profile, homeAddress })}
             />
             <Action label="Save details" busy={busy === "save"} onPress={save} />
           </>

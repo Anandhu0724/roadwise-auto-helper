@@ -10,13 +10,13 @@ import { createStage } from "@/lib/stage";
 
 import { StageFrame, useHotspotPositions, useSpin, type VehicleStageProps } from "./shared";
 
-export function VehicleStage({ bodyType, paint, areas, label }: VehicleStageProps) {
+export function VehicleStage({ bodyType, paint, overhead = false, areas, label }: VehicleStageProps) {
   const { spin, gesture } = useSpin();
   const positions = useHotspotPositions();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const reduce = useReduceMotion();
-  const live = useRef({ bodyType, paint, reduce, place: positions.place });
-  live.current = { bodyType, paint, reduce, place: positions.place };
+  const live = useRef({ bodyType, paint, overhead, reduce, place: positions.place });
+  live.current = { bodyType, paint, overhead, reduce, place: positions.place };
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {

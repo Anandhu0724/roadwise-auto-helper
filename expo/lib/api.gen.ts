@@ -178,6 +178,10 @@ export function deleteVehicle(input: DeleteVehicleInput): Promise<DeleteVehicleO
 export interface GetProfileOutput {
   fullName: string;
   phone: string;
+  emergencyName: string;
+  emergencyPhone: string;
+  homeAddress: string;
+  setupDone: boolean;
 }
 export function getProfile(): Promise<GetProfileOutput> {
   return api.get<GetProfileOutput>(`/api/public/account`);
@@ -230,6 +234,21 @@ export interface ListDiagnosesOutput {
 }
 export function listDiagnoses(): Promise<ListDiagnosesOutput> {
   return api.get<ListDiagnosesOutput>(`/api/public/diagnostics`).then((data) => _knownEnums(data, {"props":{"diagnoses":{"items":{"props":{"severity":{"enum":["safe","caution","stop"]}}}}}}) as ListDiagnosesOutput);
+}
+
+export interface ListDrivesOutput {
+  drives: {
+    vehicleId: string;
+    startedAt: string;
+    endedAt: string;
+    distanceM: number;
+    maxSpeedKmh: number;
+    id: string;
+    vehicleLabel: string;
+  }[];
+}
+export function listDrives(): Promise<ListDrivesOutput> {
+  return api.get<ListDrivesOutput>(`/api/public/drives`);
 }
 
 export interface ListVehiclesOutput {
@@ -317,13 +336,44 @@ export function runDiagnosis(input: RunDiagnosisInput): Promise<RunDiagnosisOutp
   return api.post<RunDiagnosisOutput>(`/api/public/diagnostics`, input).then((data) => _knownEnums(data, {"props":{"severity":{"enum":["safe","caution","stop"]}}}) as RunDiagnosisOutput);
 }
 
+export interface SaveDriveInput {
+  vehicleId: string;
+  startedAt: string;
+  endedAt: string;
+  distanceM: number;
+  maxSpeedKmh: number;
+}
+export interface SaveDriveOutput {
+  drive: {
+    vehicleId: string;
+    startedAt: string;
+    endedAt: string;
+    distanceM: number;
+    maxSpeedKmh: number;
+    id: string;
+    vehicleLabel: string;
+  };
+  odometerKm: number;
+}
+export function saveDrive(input: SaveDriveInput): Promise<SaveDriveOutput> {
+  return api.post<SaveDriveOutput>(`/api/public/drives`, input);
+}
+
 export interface SaveProfileInput {
   fullName: string;
   phone: string;
+  emergencyName?: string;
+  emergencyPhone?: string;
+  homeAddress?: string;
+  setupDone?: true;
 }
 export interface SaveProfileOutput {
   fullName: string;
   phone: string;
+  emergencyName: string;
+  emergencyPhone: string;
+  homeAddress: string;
+  setupDone: boolean;
 }
 export function saveProfile(input: SaveProfileInput): Promise<SaveProfileOutput> {
   return api.put<SaveProfileOutput>(`/api/public/account`, input);

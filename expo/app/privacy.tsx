@@ -6,7 +6,7 @@ import { Text } from "@/components/ui/Text";
 const SECTIONS = [
   [
     "What we keep",
-    "Your email, the name and phone number you add, your vehicles and their documents' dates, diagnosis history, breakdown requests with their location, and wash bookings with their address.",
+    "Your email, the name and phone number you add, the emergency contact and home address you add, your vehicles and their documents' dates, the drives you record (time, distance and top speed, not the route), diagnosis history, breakdown requests with their location, and wash bookings with their address.",
   ],
   [
     "Diagnosis",
@@ -14,7 +14,7 @@ const SECTIONS = [
   ],
   [
     "Location and maps",
-    "Your location is read only when you use SOS or pin a wash address. Maps and garage listings come from OpenStreetMap, which receives the area being viewed.",
+    "Your location is read only when you use SOS, pin a wash address or record a drive. While a drive is recording, your position is used on this phone to measure distance and speed and is not sent anywhere. Maps and garage listings come from OpenStreetMap, which receives the area being viewed.",
   ],
   [
     "Sharing",

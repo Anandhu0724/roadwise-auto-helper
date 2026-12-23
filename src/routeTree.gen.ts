@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
 import { Route as ApiPublicBreakdownsRouteImport } from './routes/api/public/breakdowns'
 import { Route as ApiPublicDiagnosticsRouteImport } from './routes/api/public/diagnostics'
+import { Route as ApiPublicDrivesRouteImport } from './routes/api/public/drives'
 import { Route as ApiPublicVehiclesRouteImport } from './routes/api/public/vehicles'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicWashesRouteImport } from './routes/api/public/washes'
@@ -39,6 +40,11 @@ const ApiPublicBreakdownsRoute = ApiPublicBreakdownsRouteImport.update({
 const ApiPublicDiagnosticsRoute = ApiPublicDiagnosticsRouteImport.update({
   id: '/api/public/diagnostics',
   path: '/api/public/diagnostics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicDrivesRoute = ApiPublicDrivesRouteImport.update({
+  id: '/api/public/drives',
+  path: '/api/public/drives',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicVehiclesRoute = ApiPublicVehiclesRouteImport.update({
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/breakdowns': typeof ApiPublicBreakdownsRouteWithChildren
   '/api/public/diagnostics': typeof ApiPublicDiagnosticsRouteWithChildren
+  '/api/public/drives': typeof ApiPublicDrivesRoute
   '/api/public/vehicles': typeof ApiPublicVehiclesRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/washes': typeof ApiPublicWashesRouteWithChildren
@@ -95,6 +102,7 @@ export interface FileRoutesByTo {
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/breakdowns': typeof ApiPublicBreakdownsRouteWithChildren
   '/api/public/diagnostics': typeof ApiPublicDiagnosticsRouteWithChildren
+  '/api/public/drives': typeof ApiPublicDrivesRoute
   '/api/public/vehicles': typeof ApiPublicVehiclesRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/washes': typeof ApiPublicWashesRouteWithChildren
@@ -109,6 +117,7 @@ export interface FileRoutesById {
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/breakdowns': typeof ApiPublicBreakdownsRouteWithChildren
   '/api/public/diagnostics': typeof ApiPublicDiagnosticsRouteWithChildren
+  '/api/public/drives': typeof ApiPublicDrivesRoute
   '/api/public/vehicles': typeof ApiPublicVehiclesRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/washes': typeof ApiPublicWashesRouteWithChildren
@@ -124,6 +133,7 @@ export interface FileRouteTypes {
     | '/api/public/account'
     | '/api/public/breakdowns'
     | '/api/public/diagnostics'
+    | '/api/public/drives'
     | '/api/public/vehicles'
     | '/api/public/version'
     | '/api/public/washes'
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/api/public/account'
     | '/api/public/breakdowns'
     | '/api/public/diagnostics'
+    | '/api/public/drives'
     | '/api/public/vehicles'
     | '/api/public/version'
     | '/api/public/washes'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/api/public/account'
     | '/api/public/breakdowns'
     | '/api/public/diagnostics'
+    | '/api/public/drives'
     | '/api/public/vehicles'
     | '/api/public/version'
     | '/api/public/washes'
@@ -164,6 +176,7 @@ export interface RootRouteChildren {
   ApiPublicAccountRoute: typeof ApiPublicAccountRoute
   ApiPublicBreakdownsRoute: typeof ApiPublicBreakdownsRouteWithChildren
   ApiPublicDiagnosticsRoute: typeof ApiPublicDiagnosticsRouteWithChildren
+  ApiPublicDrivesRoute: typeof ApiPublicDrivesRoute
   ApiPublicVehiclesRoute: typeof ApiPublicVehiclesRouteWithChildren
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   ApiPublicWashesRoute: typeof ApiPublicWashesRouteWithChildren
@@ -197,6 +210,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/diagnostics'
       fullPath: '/api/public/diagnostics'
       preLoaderRoute: typeof ApiPublicDiagnosticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/drives': {
+      id: '/api/public/drives'
+      path: '/api/public/drives'
+      fullPath: '/api/public/drives'
+      preLoaderRoute: typeof ApiPublicDrivesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/vehicles': {
@@ -301,6 +321,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAccountRoute: ApiPublicAccountRoute,
   ApiPublicBreakdownsRoute: ApiPublicBreakdownsRouteWithChildren,
   ApiPublicDiagnosticsRoute: ApiPublicDiagnosticsRouteWithChildren,
+  ApiPublicDrivesRoute: ApiPublicDrivesRoute,
   ApiPublicVehiclesRoute: ApiPublicVehiclesRouteWithChildren,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
   ApiPublicWashesRoute: ApiPublicWashesRouteWithChildren,

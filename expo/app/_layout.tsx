@@ -99,7 +99,7 @@ export default function RootLayout() {
                     <Stack
                       screenOptions={{
                         ...platformStackOptions,
-                        headerTintColor: palette.dark.electric,
+                        headerTintColor: palette.dark.ember,
                         headerTitleStyle: { color: palette.dark.foreground, fontFamily: fonts.semi },
                         headerStyle: { backgroundColor: palette.dark.background },
                         headerShadowVisible: false,
@@ -110,7 +110,8 @@ export default function RootLayout() {
                       <Stack.Screen name="(tabs)" options={{ headerShown: false, title: "Garage" }} />
                       <Stack.Screen name="welcome" options={{ headerShown: false }} />
                       <Stack.Screen name="+not-found" options={{ headerShown: false }} />
-                      <Stack.Screen name="sign-in" options={{ title: "Sign in" }} />
+                      <Stack.Screen name="sign-in" options={{ title: "" }} />
+                      <Stack.Screen name="setup" options={{ title: "Set up AutomatA" }} />
                       <Stack.Screen name="vehicle" options={{ title: "Vehicle" }} />
                       <Stack.Screen name="sos" options={{ title: "Breakdown SOS" }} />
                       <Stack.Screen name="diagnosis/[id]" options={{ title: "Diagnosis" }} />

@@ -15,6 +15,13 @@
       "when": 1798036257448,
       "tag": "0001_wash_duration_range",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798036764251,
+      "tag": "0002_drives_and_driver_setup",
+      "breakpoints": true
     }
   ]
 }

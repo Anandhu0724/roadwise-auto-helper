@@ -3,43 +3,45 @@
 @tailwind utilities;
 
 /* RGB channels so tailwind.config.ts can add alpha; lib/theme.ts mirrors them as hex. AutomatA is used at night and at the
-   roadside, so both appearances are the same obsidian instrument cluster. */
+   roadside, so both appearances are the same charcoal showroom lit in red. */
 @layer base {
   :root {
-    --background: 10 12 16;
-    --foreground: 238 241 245;
-    --card: 21 24 30;
-    --card-foreground: 238 241 245;
-    --primary: 31 107 255;
+    --background: 11 11 13;
+    --foreground: 242 242 244;
+    --card: 23 23 26;
+    --card-foreground: 242 242 244;
+    --primary: 225 6 0;
     --primary-foreground: 255 255 255;
-    --secondary: 31 36 44;
-    --secondary-foreground: 238 241 245;
-    --muted: 31 36 44;
-    --muted-foreground: 150 160 172;
+    --secondary: 34 34 38;
+    --secondary-foreground: 242 242 244;
+    --muted: 34 34 38;
+    --muted-foreground: 156 156 166;
     --destructive: 255 90 95;
     --destructive-foreground: 26 5 6;
-    --border: 40 46 56;
-    --input: 28 33 41;
-    --electric: 105 164 255;
+    --border: 46 46 51;
+    --input: 28 28 32;
+    --signal: 223 227 232;
+    --ember: 255 69 58;
     --amber: 255 178 36;
   }
 
   .dark:root {
-    --background: 10 12 16;
-    --foreground: 238 241 245;
-    --card: 21 24 30;
-    --card-foreground: 238 241 245;
-    --primary: 31 107 255;
+    --background: 11 11 13;
+    --foreground: 242 242 244;
+    --card: 23 23 26;
+    --card-foreground: 242 242 244;
+    --primary: 225 6 0;
     --primary-foreground: 255 255 255;
-    --secondary: 31 36 44;
-    --secondary-foreground: 238 241 245;
-    --muted: 31 36 44;
-    --muted-foreground: 150 160 172;
+    --secondary: 34 34 38;
+    --secondary-foreground: 242 242 244;
+    --muted: 34 34 38;
+    --muted-foreground: 156 156 166;
     --destructive: 255 90 95;
     --destructive-foreground: 26 5 6;
-    --border: 40 46 56;
-    --input: 28 33 41;
-    --electric: 105 164 255;
+    --border: 46 46 51;
+    --input: 28 28 32;
+    --signal: 223 227 232;
+    --ember: 255 69 58;
     --amber: 255 178 36;
   }
 }

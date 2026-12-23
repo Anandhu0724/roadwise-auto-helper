@@ -2,7 +2,19 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/v4";
 
 import { apiDelete, apiGet, apiHandlers, apiPut } from "@/lib/api-route";
-import { Profile } from "@/lib/api-schemas/garage";
+import type { Tables } from "@/integrations/supabase/types";
+import { Profile, ProfileInput } from "@/lib/api-schemas/garage";
+
+function toProfile(row: Tables<"profiles"> | null): z.input<typeof Profile> {
+  return {
+    fullName: row?.full_name ?? "",
+    phone: row?.phone ?? "",
+    emergencyName: row?.emergency_name ?? "",
+    emergencyPhone: row?.emergency_phone ?? "",
+    homeAddress: row?.home_address ?? "",
+    setupDone: row?.setup_completed_at != null,
+  };
+}
 
 export const Route = createFileRoute("/api/public/account")({
   server: {
@@ -11,25 +23,31 @@ export const Route = createFileRoute("/api/public/account")({
         name: "getProfile",
         output: Profile,
         handler: async ({ supabase, userId }) => {
-          const { data, error } = await supabase
-            .from("profiles")
-            .select("full_name, phone")
-            .eq("id", userId)
-            .maybeSingle();
+          const { data, error } = await supabase.from("profiles").select("*").eq("id", userId).maybeSingle();
           if (error) throw error;
-          return { fullName: data?.full_name ?? "", phone: data?.phone ?? "" };
+          return toProfile(data);
         },
       }),
       apiPut({
         name: "saveProfile",
-        input: z.object({ fullName: z.string().trim().max(80), phone: z.string().trim().max(24) }),
+        input: ProfileInput,
         output: Profile,
         handler: async ({ input, supabase, userId }) => {
-          const { error } = await supabase
+          const { data, error } = await supabase
             .from("profiles")
-            .upsert({ id: userId, full_name: input.fullName, phone: input.phone });
+            .upsert({
+              id: userId,
+              full_name: input.fullName,
+              phone: input.phone,
+              ...(input.emergencyName !== undefined && { emergency_name: input.emergencyName }),
+              ...(input.emergencyPhone !== undefined && { emergency_phone: input.emergencyPhone }),
+              ...(input.homeAddress !== undefined && { home_address: input.homeAddress }),
+              ...(input.setupDone && { setup_completed_at: new Date().toISOString() }),
+            })
+            .select("*")
+            .single();
           if (error) throw error;
-          return input;
+          return toProfile(data);
         },
       }),
       apiDelete({
@@ -40,6 +58,7 @@ export const Route = createFileRoute("/api/public/account")({
           // and deleting vehicles removes their diagnostic logs.
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const removals = [
+            await supabaseAdmin.from("drives").delete().eq("user_id", userId),
             await supabaseAdmin.from("carwash_bookings").delete().eq("user_id", userId),
             await supabaseAdmin.from("breakdown_requests").delete().eq("user_id", userId),
             await supabaseAdmin.from("vehicles").delete().eq("user_id", userId),

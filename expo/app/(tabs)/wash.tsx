@@ -51,7 +51,7 @@ export default function WashScreen() {
                       </Text>
                     </View>
                     <View className="items-end">
-                      <Text className="font-display text-[22px] leading-[28px] text-electric">{inr(p.priceInr)}</Text>
+                      <Text className="font-display text-[22px] leading-[28px] text-ember">{inr(p.priceInr)}</Text>
                       <Text variant="caption" className="text-[13px]">
                         {washDuration(p.durationMin, p.durationMaxMin)}
                       </Text>

@@ -33,7 +33,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "AutomatA uses your location to pin your breakdown or wash address on the map and to find garages near you."
+          "locationWhenInUsePermission": "AutomatA uses your location to pin your breakdown or wash address on the map, to find garages near you, and to measure the drives you record."
         }
       ],
       [
@@ -48,6 +48,6 @@
     "android": {
       "package": "app.pc499f7e456634502a06b2cf214778e4b"
     },
-    "backgroundColor": "#0a0c10"
+    "backgroundColor": "#0b0b0d"
   }
 }

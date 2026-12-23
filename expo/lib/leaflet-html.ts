@@ -24,11 +24,11 @@ export const MAP_HTML = `<!DOCTYPE html>
 <style>${LEAFLET_CSS}
 html,body,#map{margin:0;height:100%;background:#0f1217}
 .leaflet-tile-pane{filter:invert(1) hue-rotate(185deg) brightness(.95) contrast(.88) saturate(.55)}
-.leaflet-control-attribution{background:rgba(10,12,16,.75)!important;color:#96a0ac;font:10px sans-serif}
+.leaflet-control-attribution{background:rgba(11,11,13,.75)!important;color:#96a0ac;font:10px sans-serif}
 .leaflet-control-attribution a{color:#96a0ac}
-.pin{width:18px;height:18px;border-radius:50%;background:#ffb224;border:3px solid #0a0c10;box-shadow:0 0 0 3px rgba(255,178,36,.45),0 0 18px 6px rgba(255,178,36,.35)}
-.shop{width:14px;height:14px;border-radius:4px;background:#1f6bff;border:2px solid #eef1f5;transform:rotate(45deg)}
-.shop.on{width:20px;height:20px;background:#69a4ff;box-shadow:0 0 14px 4px rgba(105,164,255,.6)}
+.pin{width:18px;height:18px;border-radius:50%;background:#ffb224;border:3px solid #0b0b0d;box-shadow:0 0 0 3px rgba(255,178,36,.45),0 0 18px 6px rgba(255,178,36,.35)}
+.shop{width:14px;height:14px;border-radius:4px;background:#e10600;border:2px solid #eef1f5;transform:rotate(45deg)}
+.shop.on{width:20px;height:20px;background:#ff453a;box-shadow:0 0 14px 4px rgba(255,69,58,.6)}
 </style>
 </head><body><div id="map"></div>
 <script>${LEAFLET_JS}</script>

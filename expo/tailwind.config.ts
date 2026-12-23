@@ -24,7 +24,8 @@ export default {
         destructive: { DEFAULT: semantic("destructive"), foreground: semantic("destructive-foreground") },
         border: semantic("border"),
         input: semantic("input"),
-        electric: semantic("electric"),
+        signal: semantic("signal"),
+        ember: semantic("ember"),
         amber: semantic("amber"),
       },
       // Barlow: lettering drawn from road signs and number plates. One family name per weight.

@@ -107,4 +107,31 @@ export const WashBooking = z.object({
 export const Profile = z.object({
   fullName: z.string(),
   phone: z.string(),
+  emergencyName: z.string(),
+  emergencyPhone: z.string(),
+  homeAddress: z.string(),
+  setupDone: z.boolean(),
+});
+
+export const ProfileInput = z.object({
+  fullName: z.string().trim().max(80),
+  phone: z.string().trim().max(24),
+  emergencyName: z.string().trim().max(80).optional(),
+  emergencyPhone: z.string().trim().max(24).optional(),
+  homeAddress: z.string().trim().max(300).optional(),
+  /** Sent once, when the driver finishes or skips the first-run setup. */
+  setupDone: z.literal(true).optional(),
+});
+
+export const DriveInput = z.object({
+  vehicleId: z.uuid(),
+  startedAt: timestamp,
+  endedAt: timestamp,
+  distanceM: z.number().int().min(0),
+  maxSpeedKmh: z.number().int().min(0).max(400),
+});
+
+export const Drive = DriveInput.extend({
+  id: z.uuid(),
+  vehicleLabel: z.string(),
 });

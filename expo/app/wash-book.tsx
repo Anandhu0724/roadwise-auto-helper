@@ -1,6 +1,6 @@
 // Book a wash: vehicle, package, day and time, and a pinned address, then a summary to confirm.
 import { router, useLocalSearchParams } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { View } from "react-native";
 
 import { Action, Chip, LoadError, Panel, PlateRow, Skeleton } from "@/components/kit";
@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/Input";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
 import { ApiError, bookWash } from "@/lib/api.gen";
-import { vehiclesResource, washesResource } from "@/lib/data";
+import { profileResource, vehiclesResource, washesResource } from "@/lib/data";
 import { inr, isoDay, shortDay } from "@/lib/format";
 import { success } from "@/lib/haptics";
 import { selectVehicle, useSelectedVehicle } from "@/lib/selection";
@@ -31,6 +31,11 @@ export default function WashBookScreen() {
   const [day, setDay] = useState<string | null>(null);
   const [slot, setSlot] = useState<string | null>(null);
   const [address, setAddress] = useState("");
+  // Starts from the home address on the account; whatever is typed here wins.
+  const home = profileResource.useResource().data?.homeAddress;
+  useEffect(() => {
+    if (home) setAddress((current) => current || home);
+  }, [home]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 

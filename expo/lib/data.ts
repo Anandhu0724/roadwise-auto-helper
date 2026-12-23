@@ -1,9 +1,13 @@
 import {
+  getProfile,
   listBreakdowns,
+  listDrives,
   listDiagnoses,
   listVehicles,
   listWashes,
+  type GetProfileOutput,
   type ListBreakdownsOutput,
+  type ListDrivesOutput,
   type ListDiagnosesOutput,
   type ListVehiclesOutput,
   type ListWashesOutput,
@@ -20,3 +24,9 @@ export const vehiclesResource = createResource(async () => (await listVehicles()
 export const diagnosesResource = createResource(async () => (await listDiagnoses()).diagnoses);
 export const breakdownsResource = createResource(async () => (await listBreakdowns()).breakdowns);
 export const washesResource = createResource(listWashes);
+
+export type Drive = ListDrivesOutput["drives"][number];
+export type Profile = GetProfileOutput;
+
+export const drivesResource = createResource(async () => (await listDrives()).drives);
+export const profileResource = createResource(getProfile);

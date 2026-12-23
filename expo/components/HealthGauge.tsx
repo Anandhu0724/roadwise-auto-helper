@@ -12,7 +12,7 @@ const SWEEP = 260;
 
 export function HealthGauge({ score, level }: { score: number; level: Level }) {
   const c = useThemeColors();
-  const color = level === "bad" ? c.destructive : level === "watch" ? c.amber : c.electric;
+  const color = level === "bad" ? c.destructive : level === "watch" ? c.amber : c.signal;
   const lit = Math.round((score / 100) * (TICKS - 1));
   return (
     <View accessibilityLabel={`Vehicle health ${score} percent`} style={{ width: SIZE, height: SIZE }}>

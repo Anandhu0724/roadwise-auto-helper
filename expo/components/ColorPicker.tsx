@@ -104,7 +104,7 @@ export function ColorPicker({ value, onChange }: { value: string; onChange: (hex
                 borderRadius: 18,
                 backgroundColor: hex,
                 borderWidth: value.toLowerCase() === hex ? 3 : 1,
-                borderColor: value.toLowerCase() === hex ? c.electric : "rgba(255,255,255,0.25)",
+                borderColor: value.toLowerCase() === hex ? c.signal : "rgba(255,255,255,0.25)",
               }}
             />
           </Pressable>

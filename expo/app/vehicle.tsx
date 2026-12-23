@@ -58,7 +58,7 @@ function Form({ existing }: { existing: Vehicle | undefined }) {
     (existing?.transmission as (typeof GEARBOXES)[number]) ?? "Manual",
   );
   const [plate, setPlate] = useState(existing?.licensePlate ?? "");
-  const [paint, setPaint] = useState(existing?.paintColor ?? "#1f6bff");
+  const [paint, setPaint] = useState(existing?.paintColor ?? "#c1121f");
   const [odometer, setOdometer] = useState(existing ? String(existing.odometerKm) : "");
   const [serviceOdometer, setServiceOdometer] = useState(existing ? String(existing.lastServiceOdometerKm) : "");
   const [insurance, setInsurance] = useState(existing ? fromIsoDay(existing.insuranceExpiry) : yearFromNow());
