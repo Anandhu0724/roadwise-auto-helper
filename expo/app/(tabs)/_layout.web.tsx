@@ -1,4 +1,5 @@
 import { Redirect } from "expo-router";
+import { useEffect } from "react";
 import { Tabs } from "expo-router/js-tabs";
 import { SymbolView } from "expo-symbols";
 
@@ -10,6 +11,12 @@ import { accent, TABS } from "@/lib/tabs";
 export default function TabsLayout() {
   const { session, loading } = useSession();
   const profile = profileResource.useResource();
+  // A profile request made before the session was restored is thrown away, so ask again once it is known.
+  const userId = session?.user.id;
+  const reloadProfile = profile.reload;
+  useEffect(() => {
+    if (userId) void reloadProfile();
+  }, [userId, reloadProfile]);
   if (loading) return null;
   if (!session) return <Redirect href="/welcome" />;
   // A new driver sets up their details first. If the profile can't be read, the app opens as usual.

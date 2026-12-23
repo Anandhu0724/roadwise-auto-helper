@@ -1,0 +1,1 @@
+ALTER TABLE public.drives ADD CONSTRAINT drives_once UNIQUE (user_id, vehicle_id, started_at);

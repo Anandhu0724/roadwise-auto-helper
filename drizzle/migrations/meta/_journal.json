@@ -22,6 +22,13 @@
       "when": 1798036764251,
       "tag": "0002_drives_and_driver_setup",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798037606644,
+      "tag": "0003_drives_saved_once",
+      "breakpoints": true
     }
   ]
 }

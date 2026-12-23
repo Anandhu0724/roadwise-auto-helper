@@ -61,6 +61,14 @@ export default function DriveScreen() {
         success();
         toast.show({ message: `${distanceLabel(saved.drive.distanceM)} added to the odometer` });
       } catch (e) {
+        // Already saved by an earlier try whose answer never arrived: nothing more to add.
+        if (e instanceof ApiError && e.status === 409) {
+          clearUnsaved();
+          void drivesResource.reload();
+          void vehiclesResource.reload();
+          toast.show({ message: "That drive was already saved" });
+          return;
+        }
         // A drive the server refuses, or whose vehicle is gone, can only be discarded.
         setNotice(
           e instanceof ApiError && (e.status === 400 || e.status === 403 || e.status === 404)
