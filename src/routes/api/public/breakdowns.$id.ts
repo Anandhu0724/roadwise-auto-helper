@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/v4";
 
-import { apiHandlers, apiPatch } from "@/lib/api-route";
+import { apiError, apiHandlers, apiPatch } from "@/lib/api-route";
 import { Breakdown, BREAKDOWN_STATUSES, Mechanic } from "@/lib/api-schemas/garage";
+import { movableFrom } from "@/lib/breakdown-status";
 import { toBreakdown } from "@/lib/garage-rows.server";
 
 export const Route = createFileRoute("/api/public/breakdowns/$id")({
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/api/public/breakdowns/$id")({
         }),
         output: Breakdown,
         handler: async ({ input, supabase }) => {
-          const { data, error } = await supabase
+          let query = supabase
             .from("breakdown_requests")
             .update({
               ...(input.status ? { status: input.status } : {}),
@@ -31,10 +32,11 @@ export const Route = createFileRoute("/api/public/breakdowns/$id")({
                 : {}),
               updated_at: new Date().toISOString(),
             })
-            .eq("id", input.id)
-            .select("*")
-            .single();
+            .eq("id", input.id);
+          if (input.status) query = query.in("status", movableFrom(input.status));
+          const { data, error } = await query.select("*").maybeSingle();
           if (error) throw error;
+          if (!data) throw apiError(409, "This request has already moved on.");
           return toBreakdown(data);
         },
       }),

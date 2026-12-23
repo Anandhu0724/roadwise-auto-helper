@@ -56,7 +56,7 @@ export default function DiagnosisScreen() {
     <Screen>
       <View className="gap-item px-margin pt-inset">
         <SeverityBadge severity={d.severity} large />
-        <Text className="font-semi text-[22px] leading-[28px]">{d.summary}</Text>
+        <Text className="font-semi text-[20px] leading-[26px]">{d.summary}</Text>
         <Text variant="caption">
           {d.vehicleLabel}
           {d.obdCode ? `, code ${d.obdCode}` : ""}

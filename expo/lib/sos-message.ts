@@ -5,9 +5,11 @@ export function shareMessage(args: {
   point: { latitude: number; longitude: number };
   vehicle: string;
   fault: string;
+  driver?: string;
 }): string {
   return [
     "Vehicle breakdown: I need help.",
+    args.driver ? `Driver: ${args.driver}` : "",
     args.vehicle ? `Vehicle: ${args.vehicle}` : "",
     args.fault ? `Problem (AI-assisted summary): ${args.fault}` : "",
     `Location: ${args.point.latitude.toFixed(6)}, ${args.point.longitude.toFixed(6)}`,

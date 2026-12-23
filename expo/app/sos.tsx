@@ -9,7 +9,7 @@ import { Action, Panel, PlateRow, Skeleton, Timeline } from "@/components/kit";
 import { MapView } from "@/components/map/MapView";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
-import { createBreakdown, updateBreakdown } from "@/lib/api.gen";
+import { createBreakdown, getProfile, updateBreakdown } from "@/lib/api.gen";
 import { breakdownsResource, diagnosesResource, vehiclesResource, type Breakdown, type Vehicle } from "@/lib/data";
 import { distanceKm } from "@/lib/format";
 import { success } from "@/lib/haptics";
@@ -51,12 +51,22 @@ function SignedInSos() {
     if (wanted) selectVehicle(wanted);
   }, [wanted]);
 
+  // Name and phone from the account go with the details, so the garage can call back.
+  const [driver, setDriver] = useState("");
+  useEffect(() => {
+    getProfile().then(
+      (p) => setDriver([p.fullName, p.phone].filter(Boolean).join(", ")),
+      () => {},
+    );
+  }, []);
+
   const active = breakdowns.data?.find((b) => ACTIVE.includes(b.status));
   const fault = diagnosis?.summary ?? vehicle?.openFaults[0]?.summary ?? "";
 
   return (
     <SosView
       signedIn
+      driver={driver}
       vehicles={vehicles.data}
       vehicle={vehicle}
       suggestedFault={fault}
@@ -68,6 +78,7 @@ function SignedInSos() {
 
 function SosView({
   signedIn = false,
+  driver = "",
   vehicles,
   vehicle,
   suggestedFault = "",
@@ -75,6 +86,7 @@ function SosView({
   requestLoading = false,
 }: {
   signedIn?: boolean;
+  driver?: string;
   vehicles?: Vehicle[] | undefined;
   vehicle?: Vehicle | undefined;
   suggestedFault?: string;
@@ -89,6 +101,7 @@ function SosView({
   const [searchFailed, setSearchFailed] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [updating, setUpdating] = useState(false);
 
   // While a request is open the map stays on where it was raised.
   const here = request ? { latitude: request.latitude, longitude: request.longitude } : location.point;
@@ -126,6 +139,7 @@ function SosView({
         point: here,
         vehicle: request?.vehicleLabel || (vehicle ? `${vehicle.make} ${vehicle.model} (${vehicle.licensePlate}), ${vehicle.fuelType}` : ""),
         fault,
+        driver,
       })
     : "";
 
@@ -168,7 +182,9 @@ function SosView({
   };
 
   const advance = async (status: "accepted" | "en_route" | "resolved" | "cancelled") => {
-    if (!request) return;
+    if (!request || updating) return;
+    // One change at a time, so two quick taps can't arrive out of order.
+    setUpdating(true);
     breakdownsResource.update((list) => list.map((b) => (b.id === request.id ? { ...b, status } : b)));
     try {
       await updateBreakdown({ id: request.id, status });
@@ -180,6 +196,8 @@ function SosView({
     } catch {
       toast.show({ message: "Couldn't update. Try again." });
       void breakdownsResource.reload();
+    } finally {
+      setUpdating(false);
     }
   };
 
@@ -214,7 +232,7 @@ function SosView({
         {request ? (
           <Panel className="gap-item">
             <Timeline steps={STEPS} current={STEP_OF[request.status] ?? 0} />
-            {next ? <Action label={next.label} onPress={() => void advance(next.status)} /> : null}
+            {next ? <Action label={next.label} busy={updating} onPress={() => void advance(next.status)} /> : null}
             <Text variant="caption" className="text-center text-[13px]">
               Update this as you hear from the garage.
             </Text>
@@ -331,7 +349,7 @@ function SosView({
             ) : null}
 
             {request ? (
-              <Action label="Cancel this request" tone="danger" onPress={() => void advance("cancelled")} />
+              <Action label="Cancel this request" tone="danger" disabled={updating} onPress={() => void advance("cancelled")} />
             ) : (
               <View className="gap-stack">
                 <Text variant="subtitle">Garages within 10 km</Text>

@@ -28,11 +28,8 @@ type Place = {
 
 const REPAIR_TYPES = ["car_repair", "motorcycle_repair", "motorcycle", "tyres"];
 
-export async function findGarages(
-  at: { latitude: number; longitude: number },
-  motorcycle: boolean,
-): Promise<Garage[]> {
-  const dLat = SEARCH_RADIUS_KM / 111;
+async function search(at: { latitude: number; longitude: number }, motorcycle: boolean, radiusKm: number) {
+  const dLat = radiusKm / 111;
   const dLng = dLat / Math.max(0.2, Math.cos((at.latitude * Math.PI) / 180));
   const box = [at.longitude - dLng, at.latitude + dLat, at.longitude + dLng, at.latitude - dLat].join(",");
   const query = motorcycle ? "bike service" : "car repair";
@@ -52,13 +49,29 @@ export async function findGarages(
       const parts = p.display_name.split(", ");
       return {
         id: `${p.osm_type}-${p.osm_id}`,
-        name: p.name || "Unnamed garage",
+        name: p.name ?? "",
         phone: tags["phone"] ?? tags["contact:phone"] ?? tags["contact:mobile"] ?? null,
         address: parts.slice(p.name ? 1 : 0, p.name ? 3 : 2).join(", "),
         ...point,
         km: distanceKm(at, point),
       };
     })
-    .filter((g) => g.km <= SEARCH_RADIUS_KM)
-    .sort((a, b) => a.km - b.km);
+    .filter((g) => g.km <= SEARCH_RADIUS_KM);
+}
+
+export async function findGarages(
+  at: { latitude: number; longitude: number },
+  motorcycle: boolean,
+): Promise<Garage[]> {
+  // The search returns a limited list in no distance order, so look close by first and widen only if it's thin.
+  let found = await search(at, motorcycle, 3);
+  if (found.length < 6) {
+    // OpenStreetMap allows one request a second.
+    await new Promise<void>((resolve) => setTimeout(() => resolve(), 1100));
+    const wider = await search(at, motorcycle, SEARCH_RADIUS_KM);
+    found = [...found, ...wider.filter((g) => !found.some((f) => f.id === g.id))];
+  }
+  // A garage with no name can't be asked for, so it only shows when nothing else is listed.
+  const named = found.filter((g) => g.name);
+  return (named.length ? named : found.map((g) => ({ ...g, name: "Unnamed garage" }))).sort((a, b) => a.km - b.km);
 }

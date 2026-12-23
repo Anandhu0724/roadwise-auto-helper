@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- The product is the Expo app in `expo/`; the web app is only its backend, because the owner asked for an iPhone and Android app.
+- Maps run bundled Leaflet (`expo/lib/leaflet-source.ts`) in a web view on OpenStreetMap, so no key is needed and no code is fetched at runtime.
+- Vehicles are built in plain three.js (`expo/lib/vehicle-model.ts`), shared by `Scene3D` on phones and WebGL in the browser, so no model files are needed.
