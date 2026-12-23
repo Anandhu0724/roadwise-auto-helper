@@ -1,0 +1,35 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "AutomatA: Car Diagnosis",
+        "subtitle": "Breakdown SOS & Doorstep Wash",
+        "description": "Know what's wrong with your car before you call a mechanic.\n\nAdd your vehicle once and keep it in your garage. Snap a photo of the problem and get a diagnosis with likely causes, an estimated repair cost, and a checklist to run through before you pay for a visit. Mark an issue as fixed and your health score updates.\n\nBroken down? Open the SOS screen, let the map find you or drop a pin, and see garages within 10 km. Your emergency contact is one tap away, and garages can see the details you set up in advance.\n\nWant a clean car without the trip? Book a wash at your door. Your address is filled in for you, and your bookings stay in one place.\n\nRecord your drives and they add to your vehicle's record automatically. Keep the app open on screen until you arrive.\n\nYour data is yours. You can delete your vehicles, history, requests and bookings from your account at any time.\n\nPark your first vehicle in AutomatA and take the guesswork out of car trouble.",
+        "keywords": [
+          "vehicle",
+          "garage",
+          "mechanic",
+          "repair",
+          "drive",
+          "trips",
+          "health",
+          "faults",
+          "roadside",
+          "photo",
+          "emergency"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "AutomatA: Car Health & SOS",
+        "shortDescription": "Diagnose car faults, get breakdown help and book a doorstep wash.",
+        "fullDescription": "AutomatA helps you look after your vehicle and get help fast when something goes wrong. Add your car once, and everything else builds around it.\n\nDiagnose problems with a photo\nAttach a photo and describe the issue. You get a diagnosis with likely causes, an estimated repair cost, and a short list of things to check before calling a mechanic. Past checks are saved for reference, and when you mark a fault as fixed, it no longer lowers your health score.\n\nBreakdown help when you need it\nStuck at the roadside? The SOS screen finds your location or lets you drop a pin on the map, then shows garages within 10 km. Save an emergency contact in advance so you can call or message them with one tap. Garages see the details you have shared when you send a request, and you can update the status as you hear back.\n\nDoorstep wash booking\nBook a wash that comes to you. Choose the vehicle, set your pin on the map, review the booking summary and confirm. Your home address can be filled in automatically, and all your bookings are listed in one place.\n\nRecord your drives\nLog trips in the Drive tab. The screen stays awake while you record, so keep the app open until you arrive. Recent drives are listed afterward and add to your vehicle record on their own.\n\nA garage for your vehicles\nThe home screen shows each car's status at a glance, including service, papers and open faults.\n\nPrivacy and control\nYou can read how your data is used before signing in with email. From your account, you can permanently delete your vehicles, history, requests and bookings whenever you choose.\n\nInstall AutomatA, park your first vehicle, and be ready for whatever the road brings."
+      }
+    }
+  }
+}
