@@ -1,4 +1,4 @@
-import { DarkTheme, DefaultTheme, type Theme } from "expo-router";
+import { DarkTheme, type Theme } from "expo-router";
 import { colorScheme, useColorScheme } from "nativewind";
 import { type ColorValue, DynamicColorIOS, Platform, StyleSheet } from "react-native";
 
@@ -11,39 +11,38 @@ export const space = { inline: 4, stack: 8, item: 12, inset: 16, margin: 20, gro
 export const hairline = StyleSheet.hairlineWidth;
 
 // Hex mirror of the RGB channels in global.css — change a token in both places.
-export const palette = {
-  light: {
-    background: "#f2f2f7",
-    foreground: "#000000",
-    card: "#ffffff",
-    cardForeground: "#000000",
-    primary: "#0040dd",
-    primaryForeground: "#ffffff",
-    secondary: "#e5e5ea",
-    secondaryForeground: "#000000",
-    muted: "#e5e5ea",
-    mutedForeground: "#5c5c61",
-    destructive: "#d70015",
-    destructiveForeground: "#ffffff",
-    border: "#e7e7e8",
-    input: "#e5e5ea",
-  },
-  dark: {
-    background: "#000000",
-    foreground: "#ffffff",
-    card: "#1c1c1e",
-    cardForeground: "#ffffff",
-    primary: "#409cff",
-    primaryForeground: "#000000",
-    secondary: "#2c2c2e",
-    secondaryForeground: "#ffffff",
-    muted: "#2c2c2e",
-    mutedForeground: "#98989d",
-    destructive: "#ff453a",
-    destructiveForeground: "#000000",
-    border: "#38383a",
-    input: "#2c2c2e",
-  },
+// AutomatA's idea: an instrument cluster at night. Electric blue means healthy, hazard amber means act.
+// Both appearances are the same dark cluster.
+const cluster = {
+  background: "#0a0c10",
+  foreground: "#eef1f5",
+  card: "#15181e",
+  cardForeground: "#eef1f5",
+  primary: "#1f6bff",
+  primaryForeground: "#ffffff",
+  secondary: "#1f242c",
+  secondaryForeground: "#eef1f5",
+  muted: "#1f242c",
+  mutedForeground: "#96a0ac",
+  destructive: "#ff5a5f",
+  destructiveForeground: "#1a0506",
+  border: "#282e38",
+  input: "#1c2129",
+  electric: "#69a4ff",
+  amber: "#ffb224",
+} as const;
+
+export const palette = { light: cluster, dark: cluster } as const;
+
+// Brushed chrome, light to shadow and back.
+export const chrome = ["#f4f6f8", "#9aa3ae", "#e3e7ec", "#6f7884"] as const;
+
+export const fonts = {
+  body: "Barlow_400Regular",
+  medium: "Barlow_500Medium",
+  semi: "Barlow_600SemiBold",
+  cond: "BarlowCondensed_600SemiBold",
+  display: "BarlowCondensed_700Bold",
 } as const;
 
 export type ColorScheme = keyof typeof palette;
@@ -73,6 +72,7 @@ function navigationTheme(scheme: ColorScheme, base: Theme): Theme {
   const colors = palette[scheme];
   return {
     ...base,
+    dark: true,
     colors: {
       primary: colors.primary,
       background: colors.background,
@@ -85,6 +85,6 @@ function navigationTheme(scheme: ColorScheme, base: Theme): Theme {
 }
 
 export const navigationThemes: Record<ColorScheme, Theme> = {
-  light: navigationTheme("light", DefaultTheme),
+  light: navigationTheme("light", DarkTheme),
   dark: navigationTheme("dark", DarkTheme),
 };

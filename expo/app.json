@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Untitled",
+    "name": "AutomatA",
     "slug": "pc499f7e456634502a06b2cf214778e4b",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
     "scheme": "pc499f7e456634502a06b2cf214778e4b",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -24,10 +28,26 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      "react-native-webgpu",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "AutomatA uses your location to pin your breakdown or wash address on the map and to find garages near you."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "AutomatA opens your photos so you can attach a picture of the problem to a diagnosis.",
+          "cameraPermission": "AutomatA uses the camera so you can photograph a fault for diagnosis.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "android": {
       "package": "app.pc499f7e456634502a06b2cf214778e4b"
-    }
+    },
+    "backgroundColor": "#0a0c10"
   }
 }
