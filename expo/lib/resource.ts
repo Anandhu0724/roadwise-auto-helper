@@ -7,6 +7,12 @@ import { supabase } from "../integrations/supabase/client";
 type State<T> = { data: T | undefined; error: boolean; loading: boolean };
 
 const resets: (() => void)[] = [];
+const refreshes: (() => void)[] = [];
+
+/** Drops every cached list and loads again the ones on screen. For a change of whose data is shown. */
+export function refreshAll() {
+  for (const refresh of refreshes) refresh();
+}
 
 export function createResource<T>(fetcher: () => Promise<T>) {
   let state: State<T> = { data: undefined, error: false, loading: false };
@@ -47,6 +53,12 @@ export function createResource<T>(fetcher: () => Promise<T>) {
   resets.push(() => {
     run++;
     publish({ data: undefined, error: false, loading: false });
+  });
+
+  refreshes.push(() => {
+    run++;
+    publish({ data: undefined, error: false, loading: false });
+    if (listeners.size > 0) void reload();
   });
 
   function useResource() {

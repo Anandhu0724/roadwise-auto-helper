@@ -9,8 +9,8 @@ import { Action, Panel, PlateRow, Skeleton, Timeline } from "@/components/kit";
 import { MapView } from "@/components/map/MapView";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
-import { createBreakdown, getProfile, updateBreakdown } from "@/lib/api.gen";
-import { breakdownsResource, diagnosesResource, vehiclesResource, type Breakdown, type Vehicle } from "@/lib/data";
+import { createBreakdown, updateBreakdown } from "@/lib/api.gen";
+import { breakdownsResource, diagnosesResource, loadProfile, vehiclesResource, type Breakdown, type Vehicle } from "@/lib/data";
 import { distanceKm } from "@/lib/format";
 import { success } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
@@ -55,7 +55,7 @@ function SignedInSos() {
   const [driver, setDriver] = useState("");
   const [contact, setContact] = useState<{ name: string; phone: string } | null>(null);
   useEffect(() => {
-    getProfile().then(
+    loadProfile().then(
       (p) => {
         setDriver([p.fullName, p.phone].filter(Boolean).join(", "));
         if (p.emergencyPhone) setContact({ name: p.emergencyName || "your emergency contact", phone: p.emergencyPhone });

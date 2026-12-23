@@ -7,12 +7,14 @@ import { Screen } from "@/components/Screen";
 import { Input } from "@/components/ui/Input";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
-import { deleteAccount, getProfile, saveProfile } from "@/lib/api.gen";
-import { profileResource, type Profile } from "@/lib/data";
+import { deleteAccount, saveProfile } from "@/lib/api.gen";
+import { SAMPLE_EMAIL, useSampleData } from "@/lib/sample-data";
+import { loadProfile, profileResource, type Profile } from "@/lib/data";
 import { signOut, useSession } from "@/lib/supabase-auth";
 
 export default function AccountScreen() {
   const { session } = useSession();
+  const sample = useSampleData();
   const toast = useToast();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [failed, setFailed] = useState(false);
@@ -21,7 +23,7 @@ export default function AccountScreen() {
 
   const load = () => {
     setFailed(false);
-    getProfile().then(setProfile, () => setFailed(true));
+    loadProfile().then(setProfile, () => setFailed(true));
   };
   useEffect(load, []);
 
@@ -57,7 +59,7 @@ export default function AccountScreen() {
   return (
     <Screen>
       <View className="gap-item px-margin pt-inset">
-        <Text variant="caption">{session?.user.email}</Text>
+        <Text variant="caption">{sample ? SAMPLE_EMAIL : session?.user.email}</Text>
         {failed ? (
           <LoadError what="your details" onRetry={load} />
         ) : !profile ? (

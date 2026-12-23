@@ -10,3 +10,5 @@
 - [x] Red look after the owner's references (colours, sliding sign-in, garage lettering, dial, angled cards, icon)
 - [x] Live drive tracking from phone GPS, adding to the odometer
 - [x] Guided setup after sign-up (name, phone, emergency contact, home address, first vehicle); SOS uses the contact, wash booking uses the address
+- [x] App Store screenshots: two, different screens, 1290x2796, in expo/assets/app-store/
+- [x] Google Play screenshots: two, different screens, 1080x1920, in expo/assets/play/
