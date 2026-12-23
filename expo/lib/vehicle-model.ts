@@ -134,11 +134,17 @@ export function buildVehicle(bodyType: BodyType, paintHex: string): VehicleModel
     const disc = new THREE.Mesh(own(new THREE.CylinderGeometry(r * 0.64, r * 0.64, hubDepth * 0.6, 32)), dark);
     disc.rotation.x = Math.PI / 2;
     wheelGroup.add(disc);
+    // Five spokes, each from the hub out to the rim.
     for (let i = 0; i < 5; i++) {
-      const spoke = new THREE.Mesh(own(new THREE.BoxGeometry(r * 0.12, r * 1.2, hubDepth)), chrome);
-      spoke.rotation.z = (i / 5) * Math.PI;
+      const spoke = new THREE.Mesh(own(new THREE.BoxGeometry(r * 0.13, r * 0.62, hubDepth)), chrome);
+      const angle = (i / 5) * Math.PI * 2;
+      spoke.position.set(-Math.sin(angle) * r * 0.31, Math.cos(angle) * r * 0.31, 0);
+      spoke.rotation.z = angle;
       wheelGroup.add(spoke);
     }
+    const cap = new THREE.Mesh(own(new THREE.CylinderGeometry(r * 0.14, r * 0.14, hubDepth * 1.15, 20)), chrome);
+    cap.rotation.x = Math.PI / 2;
+    wheelGroup.add(cap);
     const rim = new THREE.Mesh(own(new THREE.TorusGeometry(r * 0.64, r * 0.05, 10, 40)), chrome);
     rim.position.z = Math.sign(z || 1) * hubDepth * 0.5;
     wheelGroup.add(rim);

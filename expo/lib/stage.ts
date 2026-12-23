@@ -20,7 +20,7 @@ export function createStage(scene: THREE.Scene, camera: THREE.PerspectiveCamera)
   const floorMaterial = new THREE.MeshBasicMaterial({ color: 0x1f6bff, transparent: true, opacity: 0.75 });
   const faintMaterial = new THREE.MeshBasicMaterial({ color: 0x8c95a1, transparent: true, opacity: 0.22 });
   const discMaterial = new THREE.MeshBasicMaterial({ color: 0x1f6bff, transparent: true, opacity: 0.06 });
-  const flat = [
+  const flat: THREE.Mesh[] = [
     new THREE.Mesh(new THREE.RingGeometry(2.42, 2.46, 96), floorMaterial),
     new THREE.Mesh(new THREE.RingGeometry(2.78, 2.795, 96), faintMaterial),
     new THREE.Mesh(new THREE.CircleGeometry(2.42, 96), discMaterial),
@@ -76,7 +76,7 @@ export function createStage(scene: THREE.Scene, camera: THREE.PerspectiveCamera)
       // Keep the whole platform in frame on narrow and wide canvases alike.
       const aspect = size.width / Math.max(1, size.height);
       const halfWidth = Math.tan((camera.fov * Math.PI) / 360) * aspect;
-      const distance = Math.max(7.2, 2.55 / halfWidth);
+      const distance = Math.max(7.4, 2.85 / halfWidth);
       camera.position.set(0, 0.72 + distance * 0.27, distance);
       camera.lookAt(0, 0.72, 0);
       camera.updateMatrixWorld();
